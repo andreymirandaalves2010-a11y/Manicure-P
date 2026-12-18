@@ -11,13 +11,23 @@
 <meta property="og:description" content="Manicure, pedicure e nail art. Escolha seu serviço, sua cor favorita e reserve um momento só seu.">
 <meta property="og:image" content="assets/fallback.webp">
 <link rel="preload" href="assets/fonts/SourGummy-900.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/product.glb" as="fetch" crossorigin>
+<link rel="preload" href="assets/fonts/KaushanScript-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<script>
+document.documentElement.classList.replace('no-js', 'js');
+(function () {
+  var go = function () { if (!window.__lumiIntroAt) window.__lumiIntroAt = performance.now(); document.documentElement.classList.add('intro'); };
+  // começa no 2º quadro depois do HTML (as entradas partem desfocadas, então a troca de fonte não aparece)
+  document.addEventListener('DOMContentLoaded', function () {
+    requestAnimationFrame(function () { requestAnimationFrame(go); });
+  });
+  setTimeout(go, 1200);
+})();
+</script>
 <style>
 /* ===================================================================== fontes */
-@font-face { font-family: 'Sour Gummy'; src: url(assets/fonts/SourGummy-900.woff2) format('woff2'); font-weight: 900; font-style: normal; font-display: block; }
-@font-face { font-family: 'Kaushan Script'; src: url(assets/fonts/KaushanScript-400.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Sour Gummy'; src: url(assets/fonts/SourGummy-900.woff2) format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Kaushan Script'; src: url(assets/fonts/KaushanScript-400.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: 'DM Sans'; src: url(assets/fonts/DMSans-var.woff2) format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
 
 /* ===================================================================== tokens */
@@ -324,7 +334,7 @@ img { display: block; max-width: 100%; }
 .intro .intro-copy { opacity: 1; transition: opacity .5s ease-out 1.15s; animation: rise .5s var(--ease) 1.15s backwards; }
 .intro .intro-ctrl { opacity: 1; transition: opacity .5s ease-out 1.25s; animation: rise .5s var(--ease) 1.25s backwards; }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 calc(-9 * var(--u)); } }
-@keyframes rise { from { margin-top: calc(18 * var(--u)); } }
+@keyframes rise { from { transform: translateY(calc(18 * var(--u))); } }
 
 .js .rv { opacity: 0; translate: 0 calc(26 * var(--u)); filter: blur(8px); }
 .block.in .rv { opacity: 1; translate: 0 0; filter: blur(0);
@@ -432,11 +442,6 @@ img { display: block; max-width: 100%; }
   }
 }
 </script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js" crossorigin>
 </head>
 <body>
 <a class="skip" href="#s2">Pular para o conteúdo</a>
@@ -665,7 +670,7 @@ img { display: block; max-width: 100%; }
 
 <noscript><style>.fallback{display:block}.thumb canvas{display:none}.thumb img{display:block}</style></noscript>
 
-<script type="module">
+<script type="module" async>
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -799,7 +804,8 @@ function layoutSvg() {
 layoutSvg();
 
 const PHRASE = 'beleza em cada detalhe — Lumi Nails — ';
-const ribbon = { len: 0, offset: 0, node: $('#ribbon-text') };
+const ribbon = { len: 0, offset: 0, node: $('#ribbon-text'), visible: false };
+new IntersectionObserver(([en]) => { ribbon.visible = en.isIntersecting; }, { rootMargin: '100px 0px' }).observe(ribbonSvg);
 async function initRibbon() {
   try { await document.fonts.load('900 82px "Sour Gummy"'); } catch (e) { /* segue com a fonte disponível */ }
   await document.fonts.ready;
@@ -940,7 +946,8 @@ let cap = null, brushDrop = null, brushDropScale = 0.034;
 const drops = [];
 let thumbRender = null;
 let thumbDirty = 0;
-let pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+let pixelRatio = Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 2);
+let halfRate = false, frameNo = 0;
 let bottleOff = false;
 
 function addLights(target) {
@@ -1068,7 +1075,8 @@ function onModelError() {
   startIntro();
 }
 
-if (renderer) {
+function boot3D() {
+  if (!renderer) { startIntro(); return; }
   renderer.setPixelRatio(pixelRatio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1084,9 +1092,14 @@ if (renderer) {
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
   loader.load('assets/product.glb', onModel, undefined, onModelError);
-} else {
-  startIntro();
 }
+// o 3D monta depois que a interface termina de entrar, para não atrasar os quadros da abertura
+const afterIntro = () => new Promise((res) => {
+  const chk = () => { const t0 = window.__lumiIntroAt; if (t0) setTimeout(res, Math.max(0, t0 + 1800 - performance.now())); else setTimeout(chk, 100); };
+  chk();
+});
+const loaded = new Promise((res) => (document.readyState === 'complete' ? res() : window.addEventListener('load', res, { once: true })));
+Promise.all([loaded, afterIntro()]).then(() => idle(boot3D));
 // se o modelo demorar, a página aparece mesmo assim; o frasco cai quando chegar
 document.fonts.ready.then(() => setTimeout(startIntro, 120));
 setTimeout(startIntro, 900);
@@ -1105,7 +1118,7 @@ function frame(now) {
   const t = now / 1000;
 
   // faixa contínua
-  if (ribbon.len && !reduced) {
+  if (ribbon.len && ribbon.visible && !reduced) {
     ribbon.offset = (ribbon.offset + dt * 70) % ribbon.len;
     ribbon.node.setAttribute('startOffset', (-ribbon.offset).toFixed(2));
   }
@@ -1194,6 +1207,8 @@ function frame(now) {
   // frasco fora da tela (depois da seção 4): limpa uma vez e para de desenhar
   if (pose.y < -0.75) { if (!bottleOff) { renderer.clear(); bottleOff = true; } return; }
   bottleOff = false;
+  // em aparelho lento, desenha um quadro sim, outro não (o movimento segue pelo tempo)
+  if (halfRate && (frameNo++ & 1)) return;
   renderer.render(scene, camera);
 
   // miniatura: renderiza só quando algo mudou
@@ -1204,9 +1219,10 @@ function frame(now) {
 
   // qualidade adaptativa: se o quadro passar de ~24 ms, reduz a densidade de pixels
   perf.acc += dt; perf.n++;
-  if (perf.n >= 90) {
+  if (perf.n >= 30) {
     const avg = perf.acc / perf.n;
     if (avg > 0.024 && pixelRatio > 1) { pixelRatio = Math.max(1, pixelRatio - 0.25); resize(); }
+    else if (avg > 0.03 && pixelRatio <= 1) halfRate = true;
     perf = { acc: 0, n: 0 };
   }
 }
@@ -1214,7 +1230,7 @@ requestAnimationFrame(frame);
 document.addEventListener('visibilitychange', () => { last = performance.now(); });
 </script>
 
-<script type="module">
+<script type="module" async>
 /* =====================================================================
    Seção "Beleza além da superfície": papel impresso que rasga sob o
    cursor e revela as fotos de unhas. WebGL 2 puro, um fragment shader.
