@@ -1,0 +1,84 @@
+{
+  "gerado_em": "2026-12-18",
+  "imagens": [
+    {
+      "caminho": "assets/props.png",
+      "formato": "PNG com transparência (paleta de 256 cores)",
+      "dimensoes": "1024x1024",
+      "tamanho_kb": 130,
+      "origem": "Quatro fotos da Unsplash, ver licencas.json",
+      "alteracoes": "Enquadramento, remoção de fundo, esmaecimento das bordas cortadas (antebraços e cabo do pincel), redimensionamento e compressão. Cores, formas e objetos não foram alterados.",
+      "texto_alternativo": "Decorativo (aria-hidden): os elementos ilustram o tema e não trazem informação nova.",
+      "celulas": [
+        {
+          "posicao_css": "0 0",
+          "arquivo_tratado": "fotos-tratadas/pincel.png",
+          "descricao": "Tampa preta de esmalte com o pincel coberto de esmalte rosa."
+        },
+        {
+          "posicao_css": "100% 0",
+          "arquivo_tratado": "fotos-tratadas/lixa.png",
+          "descricao": "Lixa de unha branca, reta, de pontas arredondadas."
+        },
+        {
+          "posicao_css": "0 100%",
+          "arquivo_tratado": "fotos-tratadas/mao.png",
+          "descricao": "Duas mãos com unhas esmaltadas de rosa, uma segurando o pincel; ao fundo, um frasco de esmalte com glitter."
+        },
+        {
+          "posicao_css": "100% 100%",
+          "arquivo_tratado": "fotos-tratadas/gota.png",
+          "descricao": "Boca de um frasco com esmalte magenta com glitter escorrendo e formando uma gota."
+        }
+      ]
+    },
+    {
+      "caminho": "assets/fallback.webp",
+      "formato": "WebP com transparência",
+      "dimensoes": "720x1000",
+      "tamanho_kb": 27,
+      "origem": "Renderização do assets/product.glb (criado para o projeto)",
+      "alteracoes": "Nenhuma: é a própria renderização do modelo.",
+      "texto_alternativo": "Frasco de esmalte rosa Lumi com tampa vinho"
+    },
+    {
+      "caminho": "assets/product.glb (textura embutida do rótulo)",
+      "formato": "WebP dentro do GLB",
+      "dimensoes": "1536x1024",
+      "origem": "Desenhada por código em tools/build-model.mjs com a fonte Kaushan Script (OFL)",
+      "alteracoes": "Não se aplica",
+      "texto_alternativo": "Não se aplica (parte do modelo 3D)"
+    },
+    {
+      "caminho": "assets/reveal/art-desktop.webp",
+      "formato": "WebP",
+      "dimensoes": "1920x1200",
+      "tamanho_kb": 107,
+      "origem": "Fotos do cliente",
+      "alteracoes": "Mosaico com as 4 fotos lado a lado: enquadramento, redimensionamento e compressão.",
+      "texto_alternativo": "Decorativo (aria-hidden); a seção tem título em texto."
+    },
+    {
+      "caminho": "assets/reveal/art-mobile.webp",
+      "formato": "WebP",
+      "dimensoes": "1080x1500",
+      "tamanho_kb": 85,
+      "origem": "Fotos do cliente",
+      "alteracoes": "Mosaico 2 × 2: enquadramento, redimensionamento e compressão.",
+      "texto_alternativo": "Decorativo (aria-hidden)."
+    },
+    {
+      "caminho": "assets/inspiracoes/*.webp",
+      "formato": "WebP",
+      "dimensoes": "600x800 cada",
+      "tamanho_kb": 79,
+      "origem": "Fotos do cliente",
+      "alteracoes": "Enquadramento 3:4, redimensionamento e compressão; a foto oliva teve a moldura cinza da captura de tela removida.",
+      "texto_alternativo": "Descrito no HTML de cada opção (ex.: \"Unhas com degradê de nude para bordô\")."
+    }
+  ],
+  "originais": {
+    "pasta": "fotos-originais/",
+    "observacao": "Arquivos baixados da Unsplash, sem alteração. Não são publicados pelo site."
+  }
+}

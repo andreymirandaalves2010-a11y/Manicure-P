@@ -1,0 +1,154 @@
+{
+  "verificado_em": "2026-12-18",
+  "observacao": "Lumi Nails é uma marca fictícia. Nenhum asset de terceiros contém marca ou logotipo de outra empresa.",
+  "fotos": [
+    {
+      "arquivo_original": "fotos-originais/unsplash-hDt0EjyyYjM-marissadekogel.jpg",
+      "uso": "assets/props.png (célula superior esquerda: tampa com pincel)",
+      "url": "https://unsplash.com/photos/hDt0EjyyYjM",
+      "autor": "Marissa de Kogel",
+      "plataforma": "Unsplash",
+      "licenca": "Licença Unsplash (https://unsplash.com/license)",
+      "uso_comercial": true,
+      "atribuicao_exigida": false,
+      "atribuicao_dada": "Rodapé da página",
+      "restricoes": "Não vender a foto sem alteração significativa; não compilar fotos para recriar serviço semelhante à Unsplash."
+    },
+    {
+      "arquivo_original": "fotos-originais/unsplash-vZrRwTOrIL0-pixelesse.jpg",
+      "uso": "assets/props.png (célula superior direita: lixa)",
+      "url": "https://unsplash.com/photos/vZrRwTOrIL0",
+      "autor": "Ksenia Pixelesse",
+      "plataforma": "Unsplash",
+      "licenca": "Licença Unsplash (https://unsplash.com/license)",
+      "uso_comercial": true,
+      "atribuicao_exigida": false,
+      "atribuicao_dada": "Rodapé da página",
+      "restricoes": "Idem acima."
+    },
+    {
+      "arquivo_original": "fotos-originais/unsplash-Xf7o2W7qgP0-element5digital.jpg",
+      "uso": "assets/props.png (célula inferior esquerda: mãos com unhas esmaltadas)",
+      "url": "https://unsplash.com/photos/Xf7o2W7qgP0",
+      "autor": "Element5 Digital",
+      "plataforma": "Unsplash",
+      "licenca": "Licença Unsplash (https://unsplash.com/license)",
+      "uso_comercial": true,
+      "atribuicao_exigida": false,
+      "atribuicao_dada": "Rodapé da página",
+      "restricoes": "Idem acima. A foto mostra só mãos e antebraços, sem rosto."
+    },
+    {
+      "arquivo_original": "fotos-originais/unsplash-SbBsIOP8mqg-anamariacalugar.jpg",
+      "uso": "assets/props.png (célula inferior direita: gota de esmalte)",
+      "url": "https://unsplash.com/photos/SbBsIOP8mqg",
+      "autor": "Calugar Ana Maria",
+      "plataforma": "Unsplash",
+      "licenca": "Licença Unsplash (https://unsplash.com/license)",
+      "uso_comercial": true,
+      "atribuicao_exigida": false,
+      "atribuicao_dada": "Rodapé da página",
+      "restricoes": "Idem acima."
+    }
+  ],
+  "criados_para_o_projeto": [
+    {
+      "arquivo": "assets/product.glb",
+      "descricao": "Frasco, esmalte, tampa, pincel, gotas e rótulo 'Lumi' gerados por código (tools/build-model.mjs).",
+      "licenca": "Do projeto"
+    },
+    {
+      "arquivo": "assets/fallback.webp",
+      "descricao": "Imagem estática renderizada do próprio product.glb (tools/capture.html).",
+      "licenca": "Do projeto"
+    }
+  ],
+  "fontes": [
+    {
+      "arquivo": "assets/fonts/SourGummy-900.woff2",
+      "familia": "Sour Gummy",
+      "origem": "Google Fonts (subconjunto latin)",
+      "licenca": "SIL Open Font License 1.1",
+      "texto_da_licenca": "assets/fonts/OFL-sourgummy.txt",
+      "uso_comercial": true
+    },
+    {
+      "arquivo": "assets/fonts/KaushanScript-400.woff2",
+      "familia": "Kaushan Script",
+      "origem": "Google Fonts (subconjunto latin)",
+      "licenca": "SIL Open Font License 1.1",
+      "texto_da_licenca": "assets/fonts/OFL-kaushanscript.txt",
+      "uso_comercial": true
+    },
+    {
+      "arquivo": "assets/fonts/DMSans-var.woff2",
+      "familia": "DM Sans (variável, 400–700)",
+      "origem": "Google Fonts (subconjunto latin)",
+      "licenca": "SIL Open Font License 1.1",
+      "texto_da_licenca": "assets/fonts/OFL-dmsans.txt",
+      "uso_comercial": true
+    }
+  ],
+  "bibliotecas_no_site": [
+    {
+      "nome": "three.js",
+      "versao": "0.160.0",
+      "origem": "cdn.jsdelivr.net",
+      "licenca": "MIT"
+    },
+    {
+      "nome": "Lenis",
+      "versao": "1.1.13",
+      "origem": "cdn.jsdelivr.net",
+      "licenca": "MIT"
+    }
+  ],
+  "ferramentas_locais_nao_publicadas": [
+    {
+      "nome": "@gltf-transform/*",
+      "licenca": "MIT",
+      "uso": "montar e comprimir o GLB"
+    },
+    {
+      "nome": "meshoptimizer",
+      "licenca": "MIT",
+      "uso": "compressão Meshopt do GLB"
+    },
+    {
+      "nome": "@napi-rs/canvas",
+      "licenca": "MIT",
+      "uso": "desenhar a textura do rótulo"
+    },
+    {
+      "nome": "@imgly/background-removal-node",
+      "licenca": "AGPL-3.0",
+      "uso": "remover o fundo das fotos, rodando offline na máquina. Não faz parte do site publicado; só os PNGs resultantes são usados."
+    }
+  ],
+  "fotos_do_cliente": [
+    {
+      "arquivo_original": "fotos-originais/cliente-unhas-azul.jpg",
+      "origem": "Fornecida pelo cliente",
+      "autorizacao": "Cliente declarou ser dono das fotos ou ter autorização (18/12/2026)",
+      "uso": "assets/reveal/ (mosaico sob o papel rasgado) e assets/inspiracoes/ (formulário)"
+    },
+    {
+      "arquivo_original": "fotos-originais/cliente-unhas-oliva-dourado.webp",
+      "origem": "Fornecida pelo cliente",
+      "autorizacao": "Cliente declarou ser dono das fotos ou ter autorização (18/12/2026)",
+      "uso": "assets/reveal/ (mosaico sob o papel rasgado) e assets/inspiracoes/ (formulário)"
+    },
+    {
+      "arquivo_original": "fotos-originais/cliente-unhas-marinho.jpg",
+      "origem": "Fornecida pelo cliente",
+      "autorizacao": "Cliente declarou ser dono das fotos ou ter autorização (18/12/2026)",
+      "uso": "assets/reveal/ (mosaico sob o papel rasgado) e assets/inspiracoes/ (formulário)"
+    },
+    {
+      "arquivo_original": "fotos-originais/cliente-unhas-bordo.jpg",
+      "origem": "Fornecida pelo cliente",
+      "autorizacao": "Cliente declarou ser dono das fotos ou ter autorização (18/12/2026)",
+      "uso": "assets/reveal/ (mosaico sob o papel rasgado) e assets/inspiracoes/ (formulário)"
+    }
+  ]
+}

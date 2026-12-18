@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Captura do frasco (ferramenta de desenvolvimento)</title>
+<style>body{margin:0;background:#F4A3B8;font:14px system-ui}canvas{display:block;margin:20px auto;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/20px 20px}</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<p id="status" style="text-align:center">Renderizando…</p>
+<canvas id="c" width="720" height="1000"></canvas>
+<script type="module">
+// Gera assets/fallback.webp: imagem estática do frasco, usada quando WebGL ou o GLB falham.
+// Abra http://127.0.0.1:5173/tools/capture.html com `npm run dev` rodando.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const canvas = document.getElementById('c');
+const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1);
+r.setSize(720, 1000, false);
+r.outputColorSpace = THREE.SRGBColorSpace;
+r.toneMapping = THREE.ACESFilmicToneMapping;
+r.toneMappingExposure = 1.15;
+r.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(r);
+scene.environment = pm.fromScene(new RoomEnvironment(r), 0.04).texture;
+const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(2, 3, 4);
+const rim = new THREE.DirectionalLight(0x9ec0ff, 0.9); rim.position.set(-3, 1.5, -2);
+scene.add(key, rim);
+const cam = new THREE.PerspectiveCamera(28, 720 / 1000, 0.1, 50);
+cam.position.set(0, 0, 10);
+
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const gltf = await loader.loadAsync('../assets/product.glb');
+const root = gltf.scene;
+// numa imagem com fundo transparente, o vidro usa transparência comum
+const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.16, envMapIntensity: 1.1, depthWrite: false, side: THREE.DoubleSide });
+root.traverse((o) => {
+  if (!o.isMesh) return;
+  if (o.material.name === 'Glass') o.material = glass;
+  if (o.material.name === 'Polish') { o.material.envMapIntensity = 0.55; o.material.roughness = 0.12; }
+  if (o.material.name === 'Label') o.material.envMapIntensity = 0.55;
+});
+const box = new THREE.Box3().setFromObject(root);
+const size = box.getSize(new THREE.Vector3());
+root.position.sub(box.getCenter(new THREE.Vector3()));
+const g = new THREE.Group();
+g.add(root);
+const visH = 2 * 10 * Math.tan(14 * Math.PI / 180);
+g.scale.setScalar((visH * 0.74) / size.y);
+g.rotation.set(0.16, -0.32, 0.26);
+scene.add(g);
+r.render(scene, cam);
+
+const blob = await new Promise((res) => canvas.toBlob(res, 'image/webp', 0.9));
+const resp = await fetch('/__save/fallback.webp', { method: 'POST', body: blob });
+document.getElementById('status').textContent = resp.ok ? `Gravado assets/fallback.webp (${(blob.size / 1024).toFixed(0)} KB)` : 'Falha ao gravar';
+</script>
+</body>
+</html>

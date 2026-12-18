@@ -1,0 +1,10 @@
+node_modules
+tools
+fotos-originais
+fotos-tratadas
+.claude
+package.json
+package-lock.json
+*.md
+licencas.json
+imagens.json
